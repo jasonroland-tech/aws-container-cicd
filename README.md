@@ -2,7 +2,7 @@
 
 > **Loom walkthrough:** _link coming soon_ · **Status:** built and tested. The Kubernetes files are written, not deployed
 
-**AWS Lab 4 of the Lakeview Health cloud engineering series.**
+**Lab 4 of 6 in my AWS Cloud Engineering Projects.**
 
 Lakeview Health developers send app files by hand, and an app that works on one computer often breaks on the next. This repo packs the app into a Docker image, then uses a Jenkins pipeline on EC2 to build that image and push it to Docker Hub with one click. It also holds the Kubernetes files for running five copies.
 
@@ -104,7 +104,7 @@ See [LAB-GUIDE.md](LAB-GUIDE.md). Built on [aws-landing-zone](https://github.com
 
 ---
 
-## Lakeview Health cloud engineering series
+## AWS Cloud Engineering Projects
 
 | # | Project | Focus |
 | --- | --- | --- |
