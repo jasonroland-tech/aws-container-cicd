@@ -1,0 +1,27 @@
+name: ci
+# Builds the app image, opens the page, and checks the Kubernetes files. It never pushes an image.
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: docker build -t flask-app app
+      - run: docker run -d --name app -p 5000:5000 flask-app
+      - name: Open the page
+        run: curl --fail --silent --retry 10 --retry-delay 1 --retry-all-errors http://localhost:5000 | grep "Hello from Dockerized Flask App!"
+
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Get kubeconform and verify the download
+        run: |
+          curl -sSLO https://github.com/yannh/kubeconform/releases/download/v0.7.0/kubeconform-linux-amd64.tar.gz
+          echo "c31518ddd122663b3f3aa874cfe8178cb0988de944f29c74a0b9260920d115d3  kubeconform-linux-amd64.tar.gz" | sha256sum --check
+          tar xzf kubeconform-linux-amd64.tar.gz kubeconform
+      - run: ./kubeconform -strict -summary k8s/

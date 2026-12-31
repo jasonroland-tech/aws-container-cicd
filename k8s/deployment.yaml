@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-app
+spec:
+  replicas: 5 # keep five copies running at all times
+  selector:
+    matchLabels:
+      app: my-app
+  template:
+    metadata:
+      labels:
+        app: my-app # must match the selector above
+    spec:
+      containers:
+        - name: my-app
+          image: nginx
+          ports:
+            - containerPort: 80
