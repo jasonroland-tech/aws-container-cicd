@@ -95,7 +95,7 @@ Redacted: resource IDs, IPs, host names and browser bars.
 
 ## Engineering standards
 
-- **Every push:** the app image is built and opened, the Kubernetes files are checked against the official schema, and a Trivy scan for misconfigurations and committed secrets.
+- **Every push:** the app image is built and opened, the Kubernetes files are checked against the official schema, and a Trivy scan for misconfigurations and committed secrets, published to the repo's Security tab.
 - **Changes go through pull requests** with a template (what and why, testing, risk and rollback, security impact) and a CODEOWNERS file.
 
 ## Run it
